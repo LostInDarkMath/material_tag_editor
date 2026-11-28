@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import './tag_editor_layout_delegate.dart';
@@ -18,7 +18,7 @@ class TagEditor extends StatefulWidget {
     this.tagSpacing = 4.0,
     required this.tagBuilder,
     required this.onTagChanged,
-    Key? key,
+    super.key,
     this.focusNode,
     this.hasAddButton = true,
     this.delimiters = const [],
@@ -46,7 +46,7 @@ class TagEditor extends StatefulWidget {
     this.onSubmitted,
     this.inputFormatters,
     this.keyboardAppearance,
-  }) : super(key: key);
+  });
 
   /// An invisible character that takes (almost) no space.
   /// See also https://medium.com/super-declarative/why-you-cant-detect-a-delete-action-in-an-empty-flutter-text-field-3cf53e47b631

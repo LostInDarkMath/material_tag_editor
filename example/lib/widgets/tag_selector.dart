@@ -1,5 +1,5 @@
 import 'package:example/widgets/theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_tag_editor/tag_editor.dart';
 
 import '../tag_model.dart';
@@ -9,8 +9,8 @@ import 'my_chip.dart';
 /// A text field for CRUD operations on a list of tags.
 class TagSelector extends StatefulWidget {
   const TagSelector({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<TagSelector> createState() => _TagSelectorState();
@@ -27,14 +27,14 @@ class _TagSelectorState extends State<TagSelector> {
   }
 
   void onTagAdded(String value){
-    print('added $value');
+    debugPrint('added $value');
     setState(() {
       tags.add(Tag(name: value.trim(), weight: 1.0, description: 'description'));
     });
   }
 
   void onBackspace(){
-    print('onBackspace');
+    debugPrint('onBackspace');
 
     if(tags.isEmpty){
       return;
@@ -49,21 +49,21 @@ class _TagSelectorState extends State<TagSelector> {
 
   Future<void> onTagTap(int index) async {
     final Tag tagAtIndex = tags[index];
-    print('BEGIN EDIT: $tagAtIndex');
+    debugPrint('BEGIN EDIT: $tagAtIndex');
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
         builder: (context) => EditScreen(
           tag: tagAtIndex,
           onSubmit: (newTag){
-            print('new tag: $newTag');
+            debugPrint('new tag: $newTag');
             tags.remove(tagAtIndex);
             tags.insert(index, newTag);
           },
         ),
       ),
     );
-    print('END EDIT: $tags');
+    debugPrint('END EDIT: $tags');
   }
 
   @override

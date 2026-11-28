@@ -1,9 +1,11 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
-  strong-mode:
-    implicit-casts: false
-    implicit-dynamic: false
+  exclude:
+    - build/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
 
 linter:
   # The lint rules applied to this project can be customized in the
@@ -24,4 +26,3 @@ linter:
     constant_identifier_names: false # I like to write constant identifier names in UPPER_CASE
     prefer_single_quotes: true
     unawaited_futures: true
-    unsafe_html: true

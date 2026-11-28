@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A thin wrapper of the [Chip] widget which provides a context menu with multiple options.
 class TagChip extends StatelessWidget {
@@ -14,8 +14,8 @@ class TagChip extends StatelessWidget {
     this.backgroundColor,
     this.selectedColor,
     this.tooltip = 'Edit',
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

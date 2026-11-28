@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tag_model.dart';
 
@@ -9,8 +9,8 @@ class EditScreen extends StatefulWidget {
   const EditScreen({
     required this.tag,
     required this.onSubmit,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<EditScreen> createState() => _EditScreenState();
@@ -31,11 +31,11 @@ class _EditScreenState extends State<EditScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        print('onWillPop');
+    return PopScope<Object?>(
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) return;
+        debugPrint('onPopInvoked');
         widget.onSubmit(Tag(name: name, description: description, weight: weight));
-        return true;
       },
       child: Scaffold(
         appBar: AppBar(title: const Text('Edit tag')),

@@ -1,5 +1,5 @@
 import 'package:example/widgets/theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:material_tag_editor/tag_editor.dart';
@@ -9,7 +9,7 @@ import 'widgets/tag_selector.dart';
 void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key}) : super(key: key);
+  const MyHomePage({super.key});
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -156,7 +156,7 @@ class _Chip extends StatelessWidget {
 }
 
 class TagSelectorDemo extends StatefulWidget {
-  const TagSelectorDemo({Key? key}) : super(key: key);
+  const TagSelectorDemo({super.key});
 
   @override
   State<TagSelectorDemo> createState() => _TagSelectorDemoState();

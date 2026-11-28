@@ -1,3 +1,13 @@
+## [Unreleased]
+
+Maintenance
+
+- Compatible with Flutter 3.50 / Dart 3 (SDK constraint `^3.13.0`, Flutter `>=3.47.0`)
+- Migrate from the deprecated `package:flutter/material.dart` to `package:material_ui`
+- Upgrade `flutter_lints` to ^6.0.0, replace removed `strong-mode` analyzer options
+- Use super parameters; example uses `PopScope` instead of the deprecated `WillPopScope`
+- Regenerate example platform folders (Android Gradle Kotlin DSL, iOS, web)
+
 ## [0.1.2] - 2022/02/02.
 
 Feature
